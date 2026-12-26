@@ -24,10 +24,12 @@ if not front.get("description"):
 if not front.get("license"):
     problems.append("frontmatter has no license")
 
-allowed = {"SKILL.md", "references", "assets"}
+allowed = {"SKILL.md", "references", "assets", "README.md", "LICENSE", "CONTRIBUTING.md", ".github", "scripts", ".gitignore", ".git"}
 extra = {p.name for p in SKILL.iterdir() if p.name != "__pycache__"} - allowed
 if extra:
-    problems.append(f"files in the skill folder are not in the layout: {sorted(extra)}")
+    problems.append(f"unexpected files at the root: {sorted(extra)}")
+if not (SKILL / "references").is_dir():
+    problems.append("references/ is missing")
 
 for doc in SKILL.rglob("*.md"):
     for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
